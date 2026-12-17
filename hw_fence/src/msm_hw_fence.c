@@ -555,19 +555,19 @@ err_exit:
 	return rc;
 }
 
-static int msm_hw_fence_remove(struct platform_device *pdev)
+static void msm_hw_fence_remove(struct platform_device *pdev)
 {
 	HWFNC_DBG_H("+\n");
 
 	if (!pdev) {
 		HWFNC_ERR("null platform dev\n");
-		return -EINVAL;
+		return;
 	}
 
 	hw_fence_drv_data = dev_get_drvdata(&pdev->dev);
 	if (!hw_fence_drv_data) {
 		HWFNC_ERR("null driver data\n");
-		return -EINVAL;
+		return;
 	}
 
 	dev_set_drvdata(&pdev->dev, NULL);
@@ -576,7 +576,7 @@ static int msm_hw_fence_remove(struct platform_device *pdev)
 
 	HWFNC_DBG_H("-\n");
 
-	return 0;
+	return;
 }
 
 static const struct of_device_id msm_hw_fence_dt_match[] = {
@@ -628,3 +628,5 @@ module_exit(msm_hw_fence_exit);
 
 MODULE_DESCRIPTION("QTI HW Fence Driver");
 MODULE_LICENSE("GPL v2");
+
+MODULE_IMPORT_NS("DMA_BUF");
